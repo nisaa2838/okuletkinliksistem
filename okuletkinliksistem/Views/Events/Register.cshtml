@@ -1,0 +1,36 @@
+@model okuletkinliksistem.Models.Participant
+@* Görünüm Türkçeye çevrildi: Kayıt formu *@
+@{
+    ViewData["Title"] = "Etkinliğe Kaydol";
+}
+
+<h2>Etkinliğe Kaydol: @ViewBag.EventTitle</h2>
+
+<form asp-action="Register" method="post">
+    <input type="hidden" name="id" value="@Context.Request.RouteValues["id"]" />
+    <div class="mb-3">
+        <label class="form-label">Öğrenci Adı</label>
+        <input asp-for="StudentName" class="form-control" />
+        <span asp-validation-for="StudentName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Sınıf/Şube</label>
+        <input asp-for="Grade" class="form-control" />
+        <span asp-validation-for="Grade" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Veli E-posta</label>
+        <input asp-for="ParentEmail" class="form-control" />
+        <span asp-validation-for="ParentEmail" class="text-danger"></span>
+    </div>
+    <div class="form-check mb-3">
+        <input asp-for="PermissionSigned" class="form-check-input" />
+        <label class="form-check-label">Veli izin formu imzalandı</label>
+    </div>
+    <button class="btn btn-success">Kaydol</button>
+    <a class="btn btn-secondary" asp-action="Index">Geri</a>
+</form>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+}

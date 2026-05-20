@@ -1,0 +1,30 @@
+@model okuletkinliksistem.Models.Event
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="card">
+    <div class="card-body">
+        <h3>@Model.Title</h3>
+        <p class="text-muted">@Model.Date.ToShortDateString() - @Model.Location</p>
+        <p>@Model.Description</p>
+        <p>Kontenjan: @Model.Participants.Count / @Model.Capacity</p>
+
+        <h5>Katılımcılar</h5>
+        @if (Model.Participants.Count == 0)
+        {
+            <p>Henüz kayıt yok.</p>
+        }
+        else
+        {
+            <ul>
+                @foreach(var p in Model.Participants)
+                {
+                    <li>@p.StudentName (@p.Grade) - Veli: @p.ParentEmail - İzin: @(p.PermissionSigned ? "İmzalı" : "İmzalı değil")</li>
+                }
+            </ul>
+        }
+        <a class="btn btn-primary" asp-action="Register" asp-route-id="@Model.Id">Kaydol</a>
+        <a class="btn btn-secondary" asp-action="Index">Geri</a>
+    </div>
+</div>
